@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <meta charset="UTF-8">
+  <title>BuildWise – Construction Planner</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Google Maps -->
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCmftEoJ2N7gdG3D7EdbCcsWvwLMr-YFwM&callback=initMap">
+  </script>
+</head>
+
+<body>
+
+<header class="app-header">
+  <div class="logo-box">
+    <span class="logo-green">Build</span><span class="logo-orange">Wise</span>
+  </div>
+  <p>Smart Construction Planning & Sustainability Platform</p>
+</header>
+
+
+<div class="container">
+
+  <!-- KPI -->
+  <div class="kpi-container">
+
+  <div class="kpi-card">
+    <h3>Total Cost</h3>
+    <p id="kpiCost">Rs. 0</p>
+  </div>
+
+  <div class="kpi-card">
+    <h3>Green Rating</h3>
+    <p id="kpiRating">--</p>
+  </div>
+
+  <div class="kpi-card">
+    <h3>Carbon Reduction</h3>
+    <p id="kpiCarbon">0%</p>
+  </div>
+
+  <div class="kpi-card">
+    <h3>Nearest Supplier</h3>
+    <p id="kpiDistance">2.1 km</p>
+  </div>
+
+</div>
+
+  <div class="cards-grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <h2>Building Details</h2>
+
+      <select id="city" onchange="updateCity()">
+        <option value="hyderabad">Hyderabad</option>
+        <option value="chennai">Chennai</option>
+        <option value="bangalore">Bangalore</option>
+      </select>
+
+      <p id="climateWarning">⚠️ Select a city to view advisory</p>
+
+      <input id="length" type="number" placeholder="Length (m)">
+      <input id="width" type="number" placeholder="Width (m)">
+      <input id="floors" type="number" placeholder="Floors">
+      <input id="budget" type="number" placeholder="Budget (₹)">
+
+      <button onclick="calculateAll()">Calculate</button>
+    </div>
+
+    <!-- MAP -->
+    <div class="card">
+      <h2>Project Location</h2>
+      <div id="map"></div>
+      <div class="map-legend">
+        🔵 Project &nbsp; 🔴 Cement &nbsp; 🟢 Steel &nbsp; 🟡 Sand
+      </div>
+    </div>
+
+    <!-- MATERIALS -->
+    <div class="card">
+      <h2>Material Quantities</h2>
+      <p id="materialResult">Enter details & calculate</p>
+    </div>
+
+    <!-- COST -->
+    <div class="card">
+  <h2>Cost Summary</h2>
+  <p id="totalCost">—</p>
+  <p id="budgetResult"></p>
+</div>
+
+
+    <!-- CHART -->
+   <div class="card">
+  <h2>Cost Distribution</h2>
+  <canvas id="costChart"></canvas>
+</div>
+<div class="card">
+  <h2>Material Recommendations</h2>
+  <ul id="materialSuggestions">
+    <li>Select city and calculate</li>
+  </ul>
+</div>
+
+    <!-- GREEN OPTIONS -->
+    <div class="card green">
+      <h2>🌱 Green Building Options</h2>
+      <label><input type="checkbox" id="flyash"> Fly Ash Bricks</label>
+      <label><input type="checkbox" id="aac"> AAC Blocks</label>
+      <label><input type="checkbox" id="solar"> Solar Panels</label>
+      <label><input type="checkbox" id="rainwater"> Rainwater Harvesting</label>
+      <label><input type="checkbox" id="lowvoc"> Low-VOC Paints</label>
+    </div>
+
+    <!-- RATING -->
+    <div class="card rating">
+      <h2>Green Rating</h2>
+      <p id="greenRating">—</p>
+    </div>
+
+    <!-- BOQ -->
+    <div class="card">
+      <h2>📄 Bill of Quantities</h2>
+      <button onclick="downloadBOQ()">Download BOQ PDF</button>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  BuildWise © 2026 · Civil Engineering Hackathon
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

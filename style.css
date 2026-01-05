@@ -1,0 +1,123 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7f6;
+}
+
+.app-header {
+  background: linear-gradient(to right, #1e88e5, #1565c0);
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.logo-box {
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.logo-green { color: #2e7d32; }
+.logo-orange { color: #fb8c00; }
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.kpi-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.kpi-card {
+  background: linear-gradient(135deg, #2e7d32, #66bb6a);
+  color: white;
+  padding: 15px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+.card input,
+.card select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1b5e20;
+}
+
+#map {
+  height: 280px;
+}
+
+.green {
+  background: #e8f5e9;
+}
+
+.rating {
+  background: #f1f8e9;
+  text-align: center;
+}
+
+.map-legend {
+  font-size: 13px;
+  margin-top: 6px;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+  background: #e0e0e0;
+}
+#costChart {
+  width: 100% !important;
+  height: 260px !important;
+}
+.logo-box {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.logo-green {
+  color: #2e7d32;
+}
+
+.logo-orange {
+  color: #fb8c00;
+  margin-left: 4px;
+}
